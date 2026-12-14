@@ -7,12 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip project
-        run: unzip -o ./*.zip
-      - name: Add JitPack repo
-        working-directory: CallOut
-        run: |
-          sed -i 's#mavenCentral()#mavenCentral()\n        maven { url = uri("https://jitpack.io") }#' settings.gradle.kts
+      - name: Unzip newest project zip
+        run: unzip -o "$(ls *.zip | sort | tail -1)"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
